@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الثانوية التأهيلية مولاي إسماعيل - بوسكورة</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cairo & Amiri -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                        amiri: ['Amiri', 'serif'],
+                    },
+                    colors: {
+                        morocco: {
+                            green: '#006233',
+                            darkGreen: '#004724',
+                            red: '#C1272D',
+                            gold: '#C5A059',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f8fafc;
+        }
+        /* Print Styles */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #print-area, #print-area * {
+                visibility: visible;
+            }
+            #print-area {
+                display: block !important;
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                background: white;
+                padding: 20px;
+                color: black;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #006233;
+            border-radius: 4px;
+        }
+        .fade-in {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased flex flex-col min-h-screen">
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed top-5 left-5 z-50 flex flex-col gap-2 no-print"></div>
+
+    <!-- Header / Navigation -->
+    <header class="bg-white shadow-md sticky top-0 z-40 border-b-4 border-morocco-green no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo & School Name -->
+                <div class="flex items-center gap-3 cursor-pointer" onclick="showSection('home')">
+                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-morocco-green to-morocco-darkGreen text-white flex items-center justify-center shadow-lg">
+                        <i class="fa-solid fa-graduation-cap text-2xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-lg sm:text-xl font-extrabold text-slate-900 leading-tight">الثانوية التأهيلية مولاي إسماعيل</h1>
+                        <p class="text-xs text-slate-500 font-semibold">المديرية الإقليمية النواصر • بوسكورة</p>
+                    </div>
+                </div>
+
+                <!-- Navigation Links -->
+                <nav class="hidden md:flex items-center gap-2">
+                    <button onclick="showSection('home')" class="nav-btn px-4 py-2 rounded-lg text-sm font-bold text-slate-700 hover:bg-emerald-50 hover:text-morocco-green transition">الرئيسية</button>
+                    <button onclick="scrollToAbout()" class="nav-btn px-4 py-2 rounded-lg text-sm font-bold text-slate-700 hover:bg-emerald-50 hover:text-morocco-green transition">حول المدرسة</button>
+                    <button onclick="openStudentSpace()" class="px-4 py-2 rounded-lg text-sm font-bold bg-emerald-50 text-morocco-green hover:bg-emerald-100 transition">فضاء التلاميذ</button>
+                    <button id="nav-dashboard-btn" onclick="goToDashboard()" class="hidden px-4 py-2 rounded-lg text-sm font-bold bg-emerald-100 text-morocco-green hover:bg-emerald-200 transition">لوحة التحكم</button>
+                    <button id="nav-login-btn" onclick="openLoginModal()" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-morocco-green text-white hover:bg-morocco-darkGreen shadow-md transition flex items-center gap-2">
+                        <i class="fa-solid fa-right-to-bracket"></i> تسجيل الدخول
+                    </button>
+                    <button id="nav-logout-btn" onclick="logout()" class="hidden px-4 py-2 rounded-xl text-sm font-bold bg-red-50 text-red-600 hover:bg-red-100 transition flex items-center gap-2">
+                        <i class="fa-solid fa-right-from-bracket"></i> خروج
+                    </button>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center gap-2">
+                    <button id="mobile-login-btn" onclick="openLoginModal()" class="px-3 py-2 rounded-lg text-xs font-bold bg-morocco-green text-white">
+                        دخول
+                    </button>
+                    <button id="mobile-logout-btn" onclick="logout()" class="hidden px-3 py-2 rounded-lg text-xs font-bold bg-red-50 text-red-600">
+                        خروج
+                    </button>
+                    <button onclick="toggleMobileMenu()" class="p-2 rounded-lg text-slate-700 hover:bg-slate-100">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 px-4 py-3 space-y-2 shadow-lg">
+            <button onclick="showSection('home'); toggleMobileMenu()" class="block w-full text-right px-4 py-2 rounded-lg text-sm font-bold text-slate-700 hover:bg-emerald-50">الرئيسية</button>
+            <button onclick="scrollToAbout(); toggleMobileMenu()" class="block w-full text-right px-4 py-2 rounded-lg text-sm font-bold text-slate-700 hover:bg-emerald-50">حول المدرسة</button>
+            <button onclick="openStudentSpace(); toggleMobileMenu()" class="block w-full text-right px-4 py-2 rounded-lg text-sm font-bold text-morocco-green bg-emerald-50">فضاء التلاميذ</button>
+            <button id="mobile-dash-btn" onclick="goToDashboard(); toggleMobileMenu()" class="hidden w-full text-right px-4 py-2 rounded-lg text-sm font-bold text-morocco-green bg-emerald-50">لوحة التحكم</button>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-grow">
+
+        <!-- 1. HOMEPAGE SECTION -->
+        <section id="section-home" class="fade-in">
+            <!-- Hero Section -->
+            <div class="relative bg-slate-900 text-white overflow-hidden">
+                <!-- Background Image with Overlay (Fixed school building artwork) -->
+                <div class="absolute inset-0">
+                    <img id="hero-school-img"
+                         src="https://placehold.co/1600x900/1e293b/f8fafc?text=%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%88%D9%8A%D8%A9+%D8%A7%D9%84%D8%AA%D8%A3%D9%87%D9%8A%D9%84%D9%8A%D8%A9+%D9%85%D9%88%D9%84%D8%A7%D9%8A+%D8%A5%D8%B3%D9%85%D8%A7%D8%B9%D9%8A%D9%84"
+                         alt="صورة الثانوية التأهيلية مولاي إسماعيل"
+                         onerror="this.onerror=null;this.src='https://placehold.co/1600x800/006233/FFFFFF?text=الثانوية+التأهيلية+مولاي+إسماعيل';"
+                         class="w-full h-full object-cover opacity-35">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/65 to-transparent"></div>
+                </div>
+
+                <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28 flex flex-col lg:flex-row items-center gap-10">
+                    <div class="lg:w-3/5 text-center lg:text-right space-y-6">
+                        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-emerald-300 text-xs sm:text-sm font-bold">
+                            <i class="fa-solid fa-star text-morocco-gold"></i>
+                            الأكاديمية الجهوية لجهة الدار البيضاء - سطات
+                        </div>
+                        <h2 class="text-3xl sm:text-5xl font-extrabold leading-tight font-cairo">
+                            مرحباً بكم في المنصة الرقمية لـ
+                            <span class="text-emerald-400 block mt-2">ثانوية مولاي إسماعيل التأهيلية</span>
+                        </h2>
+                        <p class="text-slate-200 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                            فضاء تربوي وإداري متكامل لتسهيل الخدمات المدرسية، تتبع طلبات الشواهد ومنظومة مسار، وتدبير الغياب والتواصل بين الإدارة والأطر التربوية والتلاميذ.
+                        </p>
+                        <div class="flex flex-wrap justify-center lg:justify-start gap-4 pt-2">
+                            <button onclick="openStudentSpace()" class="px-8 py-3.5 rounded-xl bg-morocco-green hover:bg-emerald-700 text-white font-bold shadow-lg shadow-emerald-900/40 transition flex items-center gap-2">
+                                <i class="fa-solid fa-user-graduate"></i> الولوج إلى الفضاء الرقمي
+                            </button>
+                            <button onclick="scrollToAbout()" class="px-7 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/25 text-white font-bold transition">
+                                تعرف على المؤسسة
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Highlighted School Photo Card (Fixed school building SVG representing IMG_2721 style) -->
+                    <div class="lg:w-2/5 w-full max-w-md">
+                        <div class="bg-white p-2.5 rounded-2xl shadow-2xl transform rotate-1 hover:rotate-0 transition duration-300">
+                            <div class="relative rounded-xl overflow-hidden aspect-[4/3] bg-sky-900">
+                                <!-- Inline SVG matching the uploaded campus courtyard & red/white/dark-trim building -->
+                                <svg viewBox="0 0 800 600" class="w-full h-full object-cover" role="img" aria-label="مبنى الثانوية التأهيلية مولاي إسماعيل">
+                                    <defs>
+                                        <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                                            <stop offset="0%" stop-color="#2b4c7e"/>
+                                            <stop offset="65%" stop-color="#7fa4c9"/>
+                                            <stop offset="100%" stop-color="#dce8f2"/>
+                                        </linearGradient>
+                                    </defs>
+                                    <rect width="800" height="390" fill="url(#skyGrad)"/>
+                                    <!-- Main facade -->
+                                    <rect x="30" y="190" width="545" height="205" fill="#e5e7eb"/>
+                                    <!-- Right wing -->
+                                    <polygon points="575,215 775,180 775,395 575,395" fill="#d1d5db"/>
+                                    <!-- Red & dark architectural columns -->
+                                    <g fill="#991b1b">
+                                        <rect x="135" y="175" width="16" height="220"/>
+                                        <rect x="275" y="175" width="16" height="220"/>
+                                        <rect x="415" y="175" width="16" height="220"/>
+                                        <rect x="555" y="175" width="18" height="220"/>
+                                        <rect x="655" y="192" width="14" height="203"/>
+                                    </g>
+                                    <g fill="#1e293b">
+                                        <rect x="151" y="175" width="10" height="220"/>
+                                        <rect x="291" y="175" width="10" height="220"/>
+                                        <rect x="431" y="175" width="10" height="220"/>
+                                    </g>
+                                    <!-- Floor bands & windows -->
+                                    <rect x="30" y="245" width="545" height="8" fill="#334155"/>
+                                    <rect x="30" y="315" width="545" height="8" fill="#334155"/>
+                                    <g fill="#0f172a" opacity="0.85">
+                                        <rect x="60" y="210" width="55" height="22" rx="2"/>
+                                        <rect x="175" y="210" width="85" height="22" rx="2"/>
+                                        <rect x="315" y="210" width="85" height="22" rx="2"/>
+                                        <rect x="455" y="210" width="85" height="22" rx="2"/>
+                                        <rect x="60" y="265" width="55" height="35" rx="2"/>
+                                        <rect x="175" y="265" width="85" height="35" rx="2"/>
+                                        <rect x="315" y="265" width="85" height="35" rx="2"/>
+                                        <rect x="455" y="265" width="85" height="35" rx="2"/>
+                                        <rect x="60" y="335" width="55" height="42" rx="2"/>
+                                        <rect x="175" y="335" width="85" height="42" rx="2"/>
+                                        <rect x="315" y="335" width="85" height="42" rx="2"/>
+                                        <rect x="455" y="335" width="85" height="42" rx="2"/>
+                                    </g>
+                                    <!-- Courtyard -->
+                                    <polygon points="0,395 800,395 800,600 0,600" fill="#cbb8a9"/>
+                                    <polygon points="0,475 800,455 800,600 0,600" fill="#6b8e5a"/>
+                                    <path d="M0,490 Q140,485 180,600 L0,600 Z" fill="#a86d5c"/>
+                                    <!-- Basketball hoop pole -->
+                                    <rect x="455" y="260" width="5" height="235" fill="#475569"/>
+                                    <rect x="430" y="315" width="52" height="28" fill="#f8fafc" stroke="#991b1b" stroke-width="3"/>
+                                </svg>
+                                <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/80 to-transparent p-4 text-white">
+                                    <p class="font-bold text-sm">بوسكورة - حي الأندلس</p>
+                                    <p class="text-xs text-emerald-300">مؤسسة رائدة في التميز التربوي</p>
+                                </div>
+                            </div>
+                            <div class="pt-3 px-2 flex justify-between items-center text-slate-600 text-xs font-semibold">
+                                <span><i class="fa-solid fa-location-dot text-morocco-red ml-1"></i> ديار الأندلس، قرب محطة القطار</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- About School Section -->
+            <div id="about-school" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-12">
+                <div class="text-center max-w-3xl mx-auto">
+                    <span class="text-morocco-green font-bold text-sm tracking-wider uppercase">حول المدرسة</span>
+                    <h3 class="text-3xl font-extrabold text-slate-900 mt-1">مؤسسة تجمع بين الأصالة والتميز</h3>
+                    <div class="w-24 h-1 bg-morocco-green mx-auto mt-4 rounded-full"></div>
+                </div>
+
+                <!-- Director's Word -->
+                <div class="bg-white rounded-3xl shadow-xl border border-slate-100 overflow-hidden grid lg:grid-cols-12">
+                    <div class="lg:col-span-4 bg-gradient-to-br from-morocco-green to-morocco-darkGreen text-white p-8 flex flex-col justify-center items-center text-center">
+                        <div class="w-24 h-24 rounded-full bg-white/15 border-4 border-white/30 flex items-center justify-center mb-4">
+                            <i class="fa-solid fa-user-tie text-4xl text-white"></i>
+                        </div>
+                        <h4 class="text-xl font-bold">كلمة السيد المدير</h4>
+                        <p class="text-emerald-200 text-sm mt-1">مدير الثانوية التأهيلية مولاي إسماعيل</p>
+                        <div class="mt-6 w-16 h-0.5 bg-morocco-gold"></div>
+                        <p class="text-xs text-emerald-100 mt-4 leading-relaxed font-amiri text-base">
+                            "التربية والتعليم هما الركيزة الأساسية لبناء مستقبل مشرق لأبنائنا ووطننا."
+                        </p>
+                    </div>
+                    <div class="lg:col-span-8 p-8 sm:p-10 flex flex-col justify-center space-y-4">
+                        <p class="text-slate-700 leading-loose text-base sm:text-lg font-medium">
+                            بسم الله الرحمن الرحيم، والصلاة والسلام على أشرف المرسلين.
+                        </p>
+                        <p class="text-slate-600 leading-loose">
+                            يسعدني ويشرفني أن أرحب بجميع التلاميذ والتلميذات، وأولياء الأمور الكرام، وكافة الأطر التربوية والإدارية في رحاب المنصة الرقمية الرسمية لـ <strong>الثانوية التأهيلية مولاي إسماعيل</strong> ببوسكورة.
+                        </p>
+                        <p class="text-slate-600 leading-loose">
+                            أتقدم بجزيل الشكر وعظيم الامتنان لكافة الأساتذة والأطر الإدارية والتقنية على تفانيهم وإخلاصهم الدائم في أداء رسالتهم التربوية النبيلة، وحرصهم المستمر على الارتقاء بجودة التعلمات وترسيخ قيم المواطنة والانضباط. كما ندعو أبناءنا التلاميذ إلى الجد والاجتهاد واستثمار هذه المنصة لتسهيل معاملاتهم الإدارية وتتبع مسارهم الدراسي بكل يسر.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Identification Card & History Grid -->
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- Identification Card -->
+                    <div class="bg-white p-8 rounded-3xl shadow-lg border border-slate-100 hover:shadow-xl transition">
+                        <div class="w-14 h-14 rounded-2xl bg-emerald-50 text-morocco-green flex items-center justify-center mb-6">
+                            <i class="fa-solid fa-id-card-clip text-2xl"></i>
+                        </div>
+                        <h4 class="text-xl font-extrabold text-slate-900 mb-4">البطاقة التعريفية للمؤسسة</h4>
+                        <ul class="space-y-3 text-slate-600">
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-building-columns text-morocco-green mt-1"></i>
+                                <span><strong>الانتماء الإداري:</strong> الأكاديمية الجهوية لجهة الدار البيضاء - سطات، المديرية الإقليمية النواصر.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-map-location-dot text-morocco-green mt-1"></i>
+                                <span><strong>الموقع الجغرافي:</strong> جماعة بوسكورة، حي الأندلس، تحديداً جهة ديار الأندلس.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-train text-morocco-green mt-1"></i>
+                                <span><strong>نقطة مرجعية:</strong> بالقرب من محطة القطار بوسكورة، مما يسهل الولوج إليها من مختلف الأحياء.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-book-open text-morocco-green mt-1"></i>
+                                <span><strong>السلك التعليمي:</strong> التعليم الثانوي التأهيلي بمختلف شعبه العلمية والأدبية.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Historical Brief -->
+                    <div class="bg-white p-8 rounded-3xl shadow-lg border border-slate-100 hover:shadow-xl transition">
+                        <div class="w-14 h-14 rounded-2xl bg-amber-50 text-amber-700 flex items-center justify-center mb-6">
+                            <i class="fa-solid fa-landmark text-2xl"></i>
+                        </div>
+                        <h4 class="text-xl font-extrabold text-slate-900 mb-4">نبذة تاريخية: المولى إسماعيل</h4>
+                        <p class="text-slate-600 leading-loose mb-4">
+                            تحمل مؤسستنا بفخر اسم أحد أعظم سلاطين الدولة العلوية الشريفة، <strong>السلطان المولى إسماعيل بن الشريف</strong> (حكم ما بين 1672 و1727 ميلادية).
+                        </p>
+                        <p class="text-slate-600 leading-loose">
+                            يُعد المولى إسماعيل مؤسساً حقيقياً لقوة المغرب الحديثة في عصره؛ حيث نجح في توحيد البلاد وتوطيد الأمن والاستقرار، كما اشتهر ببنائه لمدينة مكناس وجعلها عاصمة للبلاد، واهتمامه البالغ بالعلوم والآداب وتطوير الجيش النظامي. ويُجسد اسمه قيم القوة، العزيمة، وبناء الوطن التي نسعى لغرسها في نفوس تلاميذنا.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. STUDENT SPACE (DIRECT / AUTOMATIC LOGIN, NO ACCOUNTS) -->
+        <section id="section-student" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 fade-in">
+            <!-- Welcome Banner -->
+            <div class="bg-gradient-to-l from-morocco-green to-morocco-darkGreen text-white rounded-3xl p-6 sm:p-8 shadow-xl mb-8 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+                <div>
+                    <p class="text-emerald-200 text-sm font-semibold mb-1">دخول تلقائي ومباشر بدون حساب</p>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold">فضاء التلميذ - طلبات الوثائق والتتبع</h2>
+                    <p class="text-emerald-100 text-sm mt-2">أدخل معلوماتك لإيداع طلب إداري أو ابحث برقم مسار أو المرجع لتتبع حالة الطلب والرد الإداري.</p>
+                </div>
+                <button onclick="openLoginModal()" class="bg-white/15 hover:bg-white/25 border border-white/25 text-white px-4 py-2.5 rounded-xl font-bold text-sm transition flex items-center gap-2">
+                    <i class="fa-solid fa-user-shield"></i> ولوج الإدارة
+                </button>
+            </div>
+
+            <!-- Student Tabs -->
+            <div class="flex flex-wrap gap-2 mb-6 border-b border-slate-200 pb-3">
+                <button onclick="switchStudentTab('requests')" id="st-tab-requests" class="st-tab px-5 py-2.5 rounded-xl font-bold text-sm bg-morocco-green text-white shadow transition">
+                    <i class="fa-solid fa-file-signature ml-1.5"></i> طلبات الوثائق والتتبع
+                </button>
+                <button onclick="switchStudentTab('board')" id="st-tab-board" class="st-tab px-5 py-2.5 rounded-xl font-bold text-sm bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 transition">
+                    <i class="fa-solid fa-bullhorn ml-1.5"></i> الإعلانات واستعمالات الزمن
+                </button>
+            </div>
+
+            <!-- TAB 1: Requests Form + Search/Track -->
+            <div id="student-content-requests" class="grid lg:grid-cols-12 gap-8">
+                <!-- New Request Form -->
+                <div class="lg:col-span-5 bg-white p-6 rounded-2xl shadow-md border border-slate-100 h-fit">
+                    <h3 class="text-lg font-extrabold text-slate-900 mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-circle-plus text-morocco-green"></i> استمارة طلب جديد
+                    </h3>
+                    <form id="student-request-form" onsubmit="submitStudentRequest(event)" class="space-y-4">
+                        <div class="grid sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-sm font-bold text-slate-700 mb-1">الاسم</label>
+                                <input type="text" id="req-firstname" required placeholder="مثال: أمين" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-morocco-green outline-none bg-slate-50 font-semibold">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-bold text-slate-700 mb-1">النسب</label>
+                                <input type="text" id="req-lastname" required placeholder="مثال: الإدريسي" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-morocco-green outline-none bg-slate-50 font-semibold">
+                            </div>
+                        </div>
+                        <div class="grid sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-sm font-bold text-slate-700 mb-1">المستوى</label>
+                                <select id="req-level" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-morocco-green outline-none bg-slate-50 font-semibold">
+                                    <option value="الجذع المشترك">الجذع المشترك</option>
+                                    <option value="الأولى بكالوريا">الأولى بكالوريا</option>
+                                    <option value="الثانية بكالوريا">الثانية بكالوريا</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-bold text-slate-700 mb-1">القسم</label>
+                                <input type="text" id="req-class" required placeholder="مثال: علوم 1" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-morocco-green outline-none bg-slate-50 font-semibold">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-1">رقم مسار</label>
+                            <input type="text" id="req-massar" required placeholder="مثال: R123456789" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-morocco-green outline-none bg-slate-50 font-mono font-semibold">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-1">نوع الطلب</label>
+                            <select id="req-type" required class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-morocco-green focus:border-morocco-green outline-none bg-slate-50 font-semibold">
+                                <option value="طلب شهادة مدرسية">طلب شهادة مدرسية</option>
+                                <option value="طلب قن مسار">طلب قن مسار</option>
+                                <option value="طلب إعادة تعيين منظومة مسار">طلب إعادة تعيين منظومة مسار</option>
+                                <option value="طلب توجيه">طلب توجيه / إعادة توجيه</option>
+                                <option value="طلب تصحيح معلومات شخصية">طلب تصحيح معلومات شخصية</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="w-full py-3 rounded-xl bg-morocco-green hover:bg-morocco-darkGreen text-white font-bold shadow-md transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-paper-plane"></i> إرسال الطلب وتوليد الوصل
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Search & Track Requests -->
+                <div class="lg:col-span-7 bg-white p-6 rounded-2xl shadow-md border border-slate-100">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                        <h3 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">
+                            <i class="fa-solid fa-magnifying-glass text-morocco-green"></i> البحث وتتبع الطلبات
+                        </h3>
+                        <div class="flex gap-2 w-full sm:w-auto">
+                            <input type="text" id="student-search-input" oninput="renderStudentRequests()" placeholder="ابحث برقم مسار، المرجع، أو الاسم..." class="w-full sm:w-64 px-3.5 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-morocco-green outline-none text-sm bg-slate-50">
+                            <button type="button" onclick="clearStudentSearch()" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">الكل</button>
+                        </div>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm text-right">
+                            <thead class="bg-slate-50 text-slate-600 font-bold border-b border-slate-200">
+                                <tr>
+                                    <th class="p-3">المرجع / مسار</th>
+                                    <th class="p-3">التلميذ والقسم</th>
+                                    <th class="p-3">الطلب والرد الإداري</th>
+                                    <th class="p-3">الحالة</th>
+                                    <th class="p-3 text-center">الوصل</th>
+                                </tr>
+                            </thead>
+                            <tbody id="student-requests-tbody" class="divide-y divide-slate-100">
+                                <!-- Filled by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 2: Announcements & Timetables (Initially empty spaces until Admin publishes) -->
+            <div id="student-content-board" class="hidden grid md:grid-cols-2 gap-6">
+                <div class="bg-white p-6 rounded-2xl shadow-md border border-slate-100">
+                    <h3 class="text-lg font-extrabold text-slate-900 mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-bullhorn text-morocco-red"></i> إعلانات الإدارة
+                    </h3>
+                    <div id="student-announcements-list" class="space-y-3">
+                        <!-- Filled by JS -->
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-md border border-slate-100">
+                    <h3 class="text-lg font-extrabold text-slate-900 mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-calendar-days text-morocco-green"></i> استعمالات الزمن
+                    </h3>
+                    <div id="student-timetables-list" class="space-y-3">
+                        <!-- Filled by JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. ADMIN DASHBOARD SECTION -->
+        <section id="section-admin" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 fade-in">
+            <!-- Admin Header -->
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">لوحة تحكم الإدارة</h2>
+                    <p class="text-sm text-slate-500">الثانوية التأهيلية مولاي إسماعيل - بوسكورة</p>
+                </div>
+                <div class="flex gap-3">
+                    <div class="bg-white px-4 py-2 rounded-xl shadow border border-slate-200 text-center">
+                        <span class="block text-xs text-slate-500 font-bold">الطلبات</span>
+                        <span id="stat-requests" class="text-lg font-extrabold text-morocco-green">0</span>
+                    </div>
+                    <div class="bg-white px-4 py-2 rounded-xl shadow border border-slate-200 text-center">
+                        <span class="block text-xs text-slate-500 font-bold">الإعلانات</span>
+                        <span id="stat-announcements" class="text-lg font-extrabold text-morocco-red">0</span>
+                    </div>
+                    <div class="bg-white px-4 py-2 rounded-xl shadow border border-slate-200 text-center">
+                        <span class="block text-xs text-slate-500 font-bold">استعمالات الزمن</span>
+                        <span id="stat-timetables" class="text-lg font-extrabold text-slate-800">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Admin Navigation Tabs -->
+            <div class="flex flex-wrap gap-2 mb-6 border-b border-slate-200 pb-3">
+                <button onclick="switchAdminTab('requests')" id="ad-tab-requests" class="ad-tab px-4 py-2.5 rounded-xl font-bold text-sm bg-morocco-green text-white shadow transition">
+                    <i class="fa-solid fa-folder-open ml-1"></i> إدارة الطلبات والردود
+                </button>
+                <button onclick="switchAdminTab('board')" id="ad-tab-board" class="ad-tab px-4 py-2.5 rounded-xl font-bold text-sm bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 transition">
+                    <i class="fa-solid fa-bullhorn ml-1"></i> الإعلانات واستعمالات الزمن
+                </button>
+            </div>
+
+            <!-- ADMIN TAB 1: Requests Management & Replies -->
+            <div id="admin-content-requests" class="bg-white p-6 rounded-2xl shadow-md border border-slate-100">
+                <div class="flex flex-wrap justify-between items-center gap-3 mb-4">
+                    <h3 class="text-lg font-extrabold text-slate-900">إدارة طلبات الشواهد والوثائق والردود الإدارية</h3>
+                    <button onclick="printRequestsList()" class="px-4 py-2 rounded-xl bg-morocco-green hover:bg-morocco-darkGreen text-white text-sm font-bold flex items-center gap-2 transition">
+                        <i class="fa-solid fa-print"></i> استصدار وطباعة لائحة الطلبات
+                    </button>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm text-right">
+                        <thead class="bg-slate-50 text-slate-600 font-bold border-b border-slate-200">
+                            <tr>
+                                <th class="p-3">المرجع / مسار</th>
+                                <th class="p-3">التلميذ (المستوى / القسم)</th>
+                                <th class="p-3">نوع الطلب</th>
+                                <th class="p-3">التاريخ</th>
+                                <th class="p-3">الحالة</th>
+                                <th class="p-3">الرد الإداري</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-requests-tbody" class="divide-y divide-slate-100"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- ADMIN TAB 2: Announcements & Timetables -->
+            <div id="admin-content-board" class="hidden grid md:grid-cols-2 gap-6">
+                <!-- Announcements -->
+                <div class="bg-white p-6 rounded-2xl shadow-md border border-slate-100">
+                    <h3 class="text-lg font-extrabold text-slate-900 mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-bullhorn text-morocco-red"></i> نشر وحذف الإعلانات
+                    </h3>
+                    <form onsubmit="addAnnouncement(event)" class="space-y-3 mb-5">
+                        <input type="text" id="ann-title" required placeholder="عنوان الإعلان" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:border-morocco-green">
+                        <textarea id="ann-body" rows="2" required placeholder="نص الإعلان..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:border-morocco-green"></textarea>
+                        <button type="submit" class="w-full py-2.5 rounded-xl bg-morocco-red hover:bg-red-700 text-white font-bold text-sm transition">نشر الإعلان</button>
+                    </form>
+                    <div id="admin-announcements-list" class="space-y-2.5"></div>
+                </div>
+
+                <!-- Timetables -->
+                <div class="bg-white p-6 rounded-2xl shadow-md border border-slate-100">
+                    <h3 class="text-lg font-extrabold text-slate-900 mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-calendar-days text-morocco-green"></i> نشر وحذف استعمالات الزمن
+                    </h3>
+                    <form onsubmit="addTimetable(event)" class="space-y-3 mb-5">
+                        <input type="text" id="tt-title" required placeholder="مثال: استعمال زمن الجذع المشترك علوم 1" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:border-morocco-green">
+                        <input type="text" id="tt-note" placeholder="ملاحظة أو رابط/تفاصيل (اختياري)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:border-morocco-green">
+                        <button type="submit" class="w-full py-2.5 rounded-xl bg-morocco-green hover:bg-morocco-darkGreen text-white font-bold text-sm transition">نشر استعمال الزمن</button>
+                    </form>
+                    <div id="admin-timetables-list" class="space-y-2.5"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-6 text-center text-xs sm:text-sm border-t-4 border-morocco-green no-print mt-12">
+        <p class="font-bold text-white">الثانوية التأهيلية مولاي إسماعيل - بوسكورة</p>
+        <p class="mt-1">الأكاديمية الجهوية لجهة الدار البيضاء سطات • المديرية الإقليمية النواصر</p>
+    </footer>
+
+    <!-- LOGIN MODAL (ADMIN ONLY) -->
+    <div id="login-modal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-3xl shadow-2xl w-full max-w-md overflow-hidden fade-in">
+            <div class="bg-morocco-green text-white p-6 text-center relative">
+                <button onclick="closeLoginModal()" class="absolute top-4 left-4 text-white/80 hover:text-white">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+                <div class="w-16 h-16 rounded-2xl bg-white/15 mx-auto flex items-center justify-center mb-3">
+                    <i class="fa-solid fa-lock text-3xl"></i>
+                </div>
+                <h3 class="text-xl font-extrabold">تسجيل دخول الإدارة</h3>
+                <p class="text-emerald-100 text-xs mt-1">الفضاء الرقمي مخصص للإدارة فقط</p>
+            </div>
+            <form onsubmit="handleLogin(event)" class="p-6 space-y-4">
+                <div id="login-error" class="hidden bg-red-50 text-red-600 p-3 rounded-xl text-sm font-bold text-center border border-red-200"></div>
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-1.5">اسم المستخدم</label>
+                    <input type="text" id="login-username" required autocomplete="off" placeholder="admin" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-morocco-green outline-none bg-slate-50 font-semibold">
+                </div>
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-1.5">كلمة السر</label>
+                    <input type="password" id="login-password" required placeholder="••••••••" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-morocco-green outline-none bg-slate-50 font-semibold">
+                </div>
+                <button type="submit" class="w-full py-3.5 rounded-xl bg-morocco-green hover:bg-morocco-darkGreen text-white font-bold shadow-lg transition">
+                    دخول
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- HIDDEN PRINT AREA (For Official Moroccan Header Documents) -->
+    <div id="print-area" class="hidden"></div>
+
+    <script>
+        // ==========================================
+        // 1. INITIAL DATA & LOCAL STORAGE
+        // ==========================================
+        const DEFAULT_DATA = {
+            requests: [],
+            announcements: [],
+            timetables: []
+        };
+
+        let db = JSON.parse(localStorage.getItem('lycee_mi_db_v2')) || DEFAULT_DATA;
+        let currentUser = JSON.parse(sessionStorage.getItem('lycee_mi_admin')) || null;
+
+        function saveDB() {
+            try {
+                localStorage.setItem('lycee_mi_db_v2', JSON.stringify(db));
+            } catch (err) {
+                showToast('تعذر حفظ البيانات محلياً', 'error');
+            }
+        }
+
+        // ==========================================
+        // 2. UI HELPERS & NOTIFICATIONS
+        // ==========================================
+        function showToast(msg, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const colors = type === 'success' ? 'bg-morocco-green text-white' : 'bg-morocco-red text-white';
+            toast.className = `${colors} px-5 py-3 rounded-xl shadow-xl font-bold text-sm flex items-center gap-2 fade-in`;
+            toast.innerHTML = `<i class="fa-solid ${type === 'success' ? 'fa-circle-check' : 'fa-circle-exclamation'}"></i> <span>${msg}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => toast.remove(), 3500);
+        }
+
+        function showSection(sectionName) {
+            ['home', 'student', 'admin'].forEach(s => {
+                document.getElementById(`section-${s}`).classList.add('hidden');
+            });
+            document.getElementById(`section-${sectionName}`).classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function scrollToAbout() {
+            showSection('home');
+            setTimeout(() => {
+                document.getElementById('about-school').scrollIntoView({ behavior: 'smooth' });
+            }, 100);
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
+        function openStudentSpace() {
+            renderStudentSpace();
+            showSection('student');
+        }
+
+        // ==========================================
+        // 3. AUTHENTICATION SYSTEM (ADMIN ONLY)
+        // ==========================================
+        function openLoginModal() {
+            document.getElementById('login-error').classList.add('hidden');
+            document.getElementById('login-modal').classList.remove('hidden');
+        }
+
+        function closeLoginModal() {
+            document.getElementById('login-modal').classList.add('hidden');
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const user = document.getElementById('login-username').value.trim();
+            const pass = document.getElementById('login-password').value.trim();
+            const errBox = document.getElementById('login-error');
+
+            if (user.toLowerCase() === 'admin' && pass === 'admin@2008') {
+                currentUser = { role: 'admin', name: 'الإدارة التربوية' };
+                sessionStorage.setItem('lycee_mi_admin', JSON.stringify(currentUser));
+                closeLoginModal();
+                updateNavUI();
+                renderAdminDashboard();
+                showSection('admin');
+                showToast('مرحباً بك في لوحة تحكم الإدارة');
+                return;
+            }
+
+            errBox.textContent = 'بيانات ولوج الإدارة غير صحيحة';
+            errBox.classList.remove('hidden');
+        }
+
+        function logout() {
+            currentUser = null;
+            sessionStorage.removeItem('lycee_mi_admin');
+            updateNavUI();
+            showSection('home');
+            showToast('تم تسجيل الخروج بنجاح');
+        }
+
+        function goToDashboard() {
+            if (!currentUser || currentUser.role !== 'admin') return openLoginModal();
+            renderAdminDashboard();
+            showSection('admin');
+        }
+
+        function updateNavUI() {
+            const isAdmin = currentUser && currentUser.role === 'admin';
+            document.getElementById('nav-login-btn').classList.toggle('hidden', isAdmin);
+            document.getElementById('mobile-login-btn').classList.toggle('hidden', isAdmin);
+            document.getElementById('nav-logout-btn').classList.toggle('hidden', !isAdmin);
+            document.getElementById('mobile-logout-btn').classList.toggle('hidden', !isAdmin);
+            document.getElementById('nav-dashboard-btn').classList.toggle('hidden', !isAdmin);
+            document.getElementById('mobile-dash-btn').classList.toggle('hidden', !isAdmin);
+        }
+
+        // ==========================================
+        // 4. STUDENT SPACE LOGIC (NO ACCOUNTS)
+        // ==========================================
+        function switchStudentTab(tab) {
+            ['requests', 'board'].forEach(t => {
+                document.getElementById(`student-content-${t}`).classList.add('hidden');
+                const btn = document.getElementById(`st-tab-${t}`);
+                btn.classList.remove('bg-morocco-green', 'text-white', 'shadow');
+                btn.classList.add('bg-white', 'text-slate-700', 'border', 'border-slate-200');
+            });
+            document.getElementById(`student-content-${tab}`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`st-tab-${tab}`);
+            activeBtn.classList.remove('bg-white', 'text-slate-700', 'border', 'border-slate-200');
+            activeBtn.classList.add('bg-morocco-green', 'text-white', 'shadow');
+        }
+
+        function submitStudentRequest(e) {
+            e.preventDefault();
+            const firstName = document.getElementById('req-firstname').value.trim();
+            const lastName = document.getElementById('req-lastname').value.trim();
+            const level = document.getElementById('req-level').value;
+            const studentClass = document.getElementById('req-class').value.trim();
+            const massar = document.getElementById('req-massar').value.trim().toUpperCase();
+            const type = document.getElementById('req-type').value;
+
+            const ref = 'REQ-2026-' + Math.floor(1000 + Math.random() * 9000);
+            const newReq = {
+                ref,
+                firstName,
+                lastName,
+                fullName: `${firstName} ${lastName}`,
+                level,
+                class: studentClass,
+                massar,
+                type,
+                reply: '',
+                date: new Date().toISOString().split('T')[0],
+                status: 'قيد المعالجة'
+            };
+
+            db.requests.unshift(newReq);
+            saveDB();
+            e.target.reset();
+            renderStudentRequests();
+            showToast(`تم تسجيل طلبك بنجاح بالمرجع: ${ref}`);
+        }
+
+        function clearStudentSearch() {
+            document.getElementById('student-search-input').value = '';
+            renderStudentRequests();
+        }
+
+        function renderStudentRequests() {
+            const q = (document.getElementById('student-search-input').value || '').trim().toLowerCase();
+            const list = q
+                ? db.requests.filter(r =>
+                    r.ref.toLowerCase().includes(q) ||
+                    r.massar.toLowerCase().includes(q) ||
+                    r.fullName.toLowerCase().includes(q) ||
+                    r.type.toLowerCase().includes(q)
+                )
+                : db.requests;
+
+            const tbody = document.getElementById('student-requests-tbody');
+            tbody.innerHTML = list.length ? list.map(r => {
+                const badge = r.status === 'متوفر' ? 'bg-emerald-100 text-emerald-800' :
+                              r.status === 'مشكلة' ? 'bg-red-100 text-red-800' : 'bg-amber-100 text-amber-800';
+                return `
+                    <tr>
+                        <td class="p-3 font-mono text-xs">
+                            <div class="font-bold text-slate-900">${r.ref}</div>
+                            <div class="text-slate-500">${r.massar}</div>
+                        </td>
+                        <td class="p-3">
+                            <div class="font-bold text-slate-900">${r.fullName}</div>
+                            <div class="text-xs text-slate-500">${r.level} - ${r.class}</div>
+                        </td>
+                        <td class="p-3">
+                            <div class="font-bold text-slate-800">${r.type}</div>
+                            <div class="text-xs text-slate-400 mt-0.5">${r.date}</div>
+                            ${r.reply ? `<div class="mt-1.5 text-xs bg-emerald-50 text-emerald-900 border border-emerald-200 rounded-lg p-2"><strong>رد الإدارة:</strong> ${r.reply}</div>` : ''}
+                        </td>
+                        <td class="p-3"><span class="px-2.5 py-1 rounded-full text-xs font-bold ${badge}">${r.status}</span></td>
+                        <td class="p-3 text-center">
+                            <button onclick="printReceipt('${r.ref}')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold">
+                                <i class="fa-solid fa-print ml-1"></i> طباعة الوصل
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('') : `<tr><td colspan="5" class="p-6 text-center text-slate-400">لا توجد طلبات مطابقة</td></tr>`;
+        }
+
+        function renderStudentSpace() {
+            renderStudentRequests();
+
+            const annEl = document.getElementById('student-announcements-list');
+            annEl.innerHTML = db.announcements.length ? db.announcements.map(a => `
+                <div class="p-4 rounded-xl bg-red-50/50 border border-red-100">
+                    <div class="flex justify-between items-center mb-1">
+                        <h4 class="font-bold text-slate-900">${a.title}</h4>
+                        <span class="text-xs text-slate-400">${a.date}</span>
+                    </div>
+                    <p class="text-sm text-slate-600">${a.body}</p>
+                </div>
+            `).join('') : `<div class="p-6 rounded-xl border border-dashed border-slate-200 text-center text-slate-400 text-sm">لا توجد إعلانات منشورة حالياً</div>`;
+
+            const ttEl = document.getElementById('student-timetables-list');
+            ttEl.innerHTML = db.timetables.length ? db.timetables.map(t => `
+                <div class="p-4 rounded-xl bg-emerald-50/60 border border-emerald-100">
+                    <div class="flex justify-between items-center mb-1">
+                        <h4 class="font-bold text-slate-900">${t.title}</h4>
+                        <span class="text-xs text-slate-400">${t.date}</span>
+                    </div>
+                    ${t.note ? `<p class="text-sm text-slate-600">${t.note}</p>` : ''}
+                </div>
+            `).join('') : `<div class="p-6 rounded-xl border border-dashed border-slate-200 text-center text-slate-400 text-sm">لا توجد استعمالات زمن منشورة حالياً</div>`;
+        }
+
+        // ==========================================
+        // 5. ADMIN DASHBOARD LOGIC
+        // ==========================================
+        function switchAdminTab(tab) {
+            ['requests', 'board'].forEach(t => {
+                document.getElementById(`admin-content-${t}`).classList.add('hidden');
+                const btn = document.getElementById(`ad-tab-${t}`);
+                btn.classList.remove('bg-morocco-green', 'text-white', 'shadow');
+                btn.classList.add('bg-white', 'text-slate-700', 'border', 'border-slate-200');
+            });
+            document.getElementById(`admin-content-${tab}`).classList.remove('hidden');
+            const active = document.getElementById(`ad-tab-${tab}`);
+            active.classList.remove('bg-white', 'text-slate-700', 'border', 'border-slate-200');
+            active.classList.add('bg-morocco-green', 'text-white', 'shadow');
+        }
+
+        function renderAdminDashboard() {
+            document.getElementById('stat-requests').textContent = db.requests.length;
+            document.getElementById('stat-announcements').textContent = db.announcements.length;
+            document.getElementById('stat-timetables').textContent = db.timetables.length;
+
+            // Render Requests
+            const reqBody = document.getElementById('admin-requests-tbody');
+            reqBody.innerHTML = db.requests.length ? db.requests.map(r => `
+                <tr>
+                    <td class="p-3 font-mono text-xs">
+                        <div class="font-bold text-slate-900">${r.ref}</div>
+                        <div class="text-slate-500">${r.massar}</div>
+                    </td>
+                    <td class="p-3">
+                        <strong class="text-slate-900">${r.fullName}</strong><br>
+                        <span class="text-xs text-slate-500">${r.level} - ${r.class}</span>
+                    </td>
+                    <td class="p-3 font-bold text-sm">${r.type}</td>
+                    <td class="p-3 text-xs text-slate-500">${r.date}</td>
+                    <td class="p-3">
+                        <select onchange="updateRequestStatus('${r.ref}', this.value)" class="px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs font-bold bg-white">
+                            <option value="قيد المعالجة" ${r.status === 'قيد المعالجة' ? 'selected' : ''}>قيد المعالجة</option>
+                            <option value="متوفر" ${r.status === 'متوفر' ? 'selected' : ''}>متوفر</option>
+                            <option value="مشكلة" ${r.status === 'مشكلة' ? 'selected' : ''}>مشكلة</option>
+                        </select>
+                    </td>
+                    <td class="p-3 min-w-[220px]">
+                        <div class="flex gap-1.5">
+                            <input type="text" id="reply-${r.ref}" value="${r.reply || ''}" placeholder="اكتب الرد الإداري..." class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs outline-none focus:border-morocco-green">
+                            <button onclick="saveRequestReply('${r.ref}')" class="px-3 py-1.5 rounded-lg bg-morocco-green hover:bg-morocco-darkGreen text-white text-xs font-bold shrink-0">حفظ</button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('') : `<tr><td colspan="6" class="p-6 text-center text-slate-400">لا توجد طلبات مسجلة حالياً</td></tr>`;
+
+            // Render Announcements
+            const annList = document.getElementById('admin-announcements-list');
+            annList.innerHTML = db.announcements.length ? db.announcements.map((a, idx) => `
+                <div class="p-3.5 rounded-xl bg-red-50/50 border border-red-100 flex justify-between items-start gap-3">
+                    <div>
+                        <div class="font-bold text-slate-900 text-sm">${a.title}</div>
+                        <div class="text-xs text-slate-600 mt-0.5">${a.body}</div>
+                        <div class="text-[11px] text-slate-400 mt-1">${a.date}</div>
+                    </div>
+                    <button onclick="deleteAnnouncement(${idx})" class="px-2.5 py-1 rounded-lg bg-red-100 text-red-700 hover:bg-red-200 text-xs font-bold shrink-0">
+                        <i class="fa-solid fa-trash"></i>
+                    </button>
+                </div>
+            `).join('') : `<div class="p-4 rounded-xl border border-dashed border-slate-200 text-center text-slate-400 text-xs">لا توجد إعلانات منشورة</div>`;
+
+            // Render Timetables
+            const ttList = document.getElementById('admin-timetables-list');
+            ttList.innerHTML = db.timetables.length ? db.timetables.map((t, idx) => `
+                <div class="p-3.5 rounded-xl bg-emerald-50/60 border border-emerald-100 flex justify-between items-start gap-3">
+                    <div>
+                        <div class="font-bold text-slate-900 text-sm">${t.title}</div>
+                        ${t.note ? `<div class="text-xs text-slate-600 mt-0.5">${t.note}</div>` : ''}
+                        <div class="text-[11px] text-slate-400 mt-1">${t.date}</div>
+                    </div>
+                    <button onclick="deleteTimetable(${idx})" class="px-2.5 py-1 rounded-lg bg-red-100 text-red-700 hover:bg-red-200 text-xs font-bold shrink-0">
+                        <i class="fa-solid fa-trash"></i>
+                    </button>
+                </div>
+            `).join('') : `<div class="p-4 rounded-xl border border-dashed border-slate-200 text-center text-slate-400 text-xs">لا توجد استعمالات زمن منشورة</div>`;
+        }
+
+        function updateRequestStatus(ref, newStatus) {
+            const req = db.requests.find(r => r.ref === ref);
+            if (req) {
+                req.status = newStatus;
+                saveDB();
+                showToast(`تم تحديث حالة الطلب ${ref} إلى: ${newStatus}`);
+            }
+        }
+
+        function saveRequestReply(ref) {
+            const req = db.requests.find(r => r.ref === ref);
+            const input = document.getElementById(`reply-${ref}`);
+            if (req && input) {
+                req.reply = input.value.trim();
+                saveDB();
+                showToast(`تم حفظ الرد الإداري للطلب ${ref}`);
+            }
+        }
+
+        function addAnnouncement(e) {
+            e.preventDefault();
+            db.announcements.unshift({
+                title: document.getElementById('ann-title').value.trim(),
+                body: document.getElementById('ann-body').value.trim(),
+                date: new Date().toISOString().split('T')[0]
+            });
+            e.target.reset();
+            saveDB();
+            renderAdminDashboard();
+            showToast('تم نشر الإعلان بنجاح');
+        }
+
+        function deleteAnnouncement(idx) {
+            db.announcements.splice(idx, 1);
+            saveDB();
+            renderAdminDashboard();
+            showToast('تم حذف الإعلان');
+        }
+
+        function addTimetable(e) {
+            e.preventDefault();
+            db.timetables.unshift({
+                title: document.getElementById('tt-title').value.trim(),
+                note: document.getElementById('tt-note').value.trim(),
+                date: new Date().toISOString().split('T')[0]
+            });
+            e.target.reset();
+            saveDB();
+            renderAdminDashboard();
+            showToast('تم نشر استعمال الزمن بنجاح');
+        }
+
+        function deleteTimetable(idx) {
+            db.timetables.splice(idx, 1);
+            saveDB();
+            renderAdminDashboard();
+            showToast('تم حذف استعمال الزمن');
+        }
+
+        // ==========================================
+        // 6. OFFICIAL MOROCCAN PRINT ENGINE
+        // ==========================================
+        function getOfficialHeader() {
+            return `
+                <div style="text-align: center; border-bottom: 2px solid #006233; padding-bottom: 12px; margin-bottom: 24px; font-family: 'Amiri', 'Cairo', serif;">
+                    <p style="font-size: 16px; font-weight: bold; margin: 0;">المملكة المغربية</p>
+                    <p style="font-size: 15px; font-weight: bold; margin: 2px 0;">وزارة التربية الوطنية والتعليم الأولي والرياضة</p>
+                    <p style="font-size: 14px; margin: 2px 0;">الأكاديمية الجهوية للتربية والتكوين لجهة الدار البيضاء - سطات</p>
+                    <p style="font-size: 14px; margin: 2px 0;">المديرية الإقليمية النواصر</p>
+                    <p style="font-size: 15px; font-weight: bold; color: #006233; margin: 4px 0 0 0;">الثانوية التأهيلية مولاي إسماعيل - بوسكورة</p>
+                </div>
+            `;
+        }
+
+        function triggerPrint(htmlContent) {
+            const area = document.getElementById('print-area');
+            area.innerHTML = htmlContent;
+            area.classList.remove('hidden');
+            window.print();
+            area.classList.add('hidden');
+        }
+
+        function printReceipt(ref) {
+            const r = db.requests.find(item => item.ref === ref);
+            if (!r) return;
+            triggerPrint(`
+                ${getOfficialHeader()}
+                <div style="text-align: center; margin-bottom: 25px;">
+                    <h2 style="font-size: 20px; font-weight: bold; border: 2px solid #000; display: inline-block; padding: 6px 24px;">وصل إيداع طلب إداري</h2>
+                </div>
+                <table style="width: 100%; border-collapse: collapse; font-size: 15px; margin-bottom: 30px;">
+                    <tr><td style="border: 1px solid #cbd5e1; padding: 10px; font-weight: bold; width: 35%; background: #f8fafc;">الرقم المرجعي</td><td style="border: 1px solid #cbd5e1; padding: 10px; font-family: monospace; font-weight: bold;">${r.ref}</td></tr>
+                    <tr><td style="border: 1px solid #cbd5e1; padding: 10px; font-weight: bold; background: #f8fafc;">الاسم والنسب</td><td style="border: 1px solid #cbd5e1; padding: 10px;">${r.fullName}</td></tr>
+                    <tr><td style="border: 1px solid #cbd5e1; padding: 10px; font-weight: bold; background: #f8fafc;">المستوى والقسم</td><td style="border: 1px solid #cbd5e1; padding: 10px;">${r.level} - ${r.class}</td></tr>
+                    <tr><td style="border: 1px solid #cbd5e1; padding: 10px; font-weight: bold; background: #f8fafc;">رقم مسار</td><td style="border: 1px solid #cbd5e1; padding: 10px; font-family: monospace;">${r.massar}</td></tr>
+                    <tr><td style="border: 1px solid #cbd5e1; padding: 10px; font-weight: bold; background: #f8fafc;">نوع الطلب</td><td style="border: 1px solid #cbd5e1; padding: 10px; font-weight: bold;">${r.type}</td></tr>
+                    <tr><td style="border: 1px solid #cbd5e1; padding: 10px; font-weight: bold; background: #f8fafc;">الحالة</td><td style="border: 1px solid #cbd5e1; padding: 10px;">${r.status}</td></tr>
+                    <tr><td style="border: 1px solid #cbd5e1; padding: 10px; font-weight: bold; background: #f8fafc;">الرد الإداري</td><td style="border: 1px solid #cbd5e1; padding: 10px;">${r.reply || '—'}</td></tr>
+                    <tr><td style="border: 1px solid #cbd5e1; padding: 10px; font-weight: bold; background: #f8fafc;">تاريخ الإيداع</td><td style="border: 1px solid #cbd5e1; padding: 10px;">${r.date}</td></tr>
+                </table>
+                <div style="display: flex; justify-content: space-between; margin-top: 50px; padding: 0 20px;">
+                    <div style="text-align: center;"><strong>توقيع التلميذ(ة)</strong></div>
+                    <div style="text-align: center;"><strong>خاتم وتوقيع الإدارة</strong></div>
+                </div>
+            `);
+        }
+
+        function printRequestsList() {
+            const rows = db.requests.map(r => `
+                <tr>
+                    <td style="border: 1px solid #94a3b8; padding: 8px; font-family: monospace;">${r.ref}</td>
+                    <td style="border: 1px solid #94a3b8; padding: 8px; font-family: monospace;">${r.massar}</td>
+                    <td style="border: 1px solid #94a3b8; padding: 8px;">${r.fullName}</td>
+                    <td style="border: 1px solid #94a3b8; padding: 8px;">${r.level} - ${r.class}</td>
+                    <td style="border: 1px solid #94a3b8; padding: 8px;">${r.type}</td>
+                    <td style="border: 1px solid #94a3b8; padding: 8px;">${r.status}</td>
+                    <td style="border: 1px solid #94a3b8; padding: 8px;">${r.reply || '—'}</td>
+                </tr>
+            `).join('');
+            triggerPrint(`
+                ${getOfficialHeader()}
+                <h2 style="text-align: center; font-size: 18px; font-weight: bold; margin-bottom: 16px;">لائحة الطلبات المدرسية</h2>
+                <table style="width: 100%; border-collapse: collapse; font-size: 12px;">
+                    <thead>
+                        <tr style="background: #f1f5f9;">
+                            <th style="border: 1px solid #94a3b8; padding: 8px;">المرجع</th>
+                            <th style="border: 1px solid #94a3b8; padding: 8px;">رقم مسار</th>
+                            <th style="border: 1px solid #94a3b8; padding: 8px;">الاسم والنسب</th>
+                            <th style="border: 1px solid #94a3b8; padding: 8px;">المستوى والقسم</th>
+                            <th style="border: 1px solid #94a3b8; padding: 8px;">نوع الطلب</th>
+                            <th style="border: 1px solid #94a3b8; padding: 8px;">الحالة</th>
+                            <th style="border: 1px solid #94a3b8; padding: 8px;">الرد الإداري</th>
+                        </tr>
+                    </thead>
+                    <tbody>${rows || '<tr><td colspan="7" style="text-align:center; padding:12px;">لا توجد طلبات</td></tr>'}</tbody>
+                </table>
+            `);
+        }
+
+        // Init on load
+        window.addEventListener('DOMContentLoaded', () => {
+            updateNavUI();
+            if (currentUser && currentUser.role === 'admin') {
+                renderAdminDashboard();
+                showSection('admin');
+            }
+        });
+    </script>
+</body>
+</html>
